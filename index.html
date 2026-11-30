@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10"><title>TRI-HUNTER PRO</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#121925;--line:#263244;--mint:#70efb0;--muted:#9eacbf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#194432 0,transparent 48%),var(--bg);color:#edf4fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:780px;margin:auto;padding:24px 14px 50px}.head{display:flex;justify-content:space-between;align-items:center}.brand{letter-spacing:3px;color:var(--mint);font-size:12px;font-weight:900}.tag{font-size:11px;border:1px solid #2a6048;color:var(--mint);border-radius:20px;padding:6px 10px}
+h1{font-size:clamp(32px,8vw,48px);margin:22px 0 4px}.sub,.muted{color:var(--muted);font-size:13px}.panel{background:linear-gradient(145deg,#151e2b,#10151e);border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:14px}
+label{display:block;font-size:13px;margin-bottom:9px;color:#cbd6e5}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.choice,button{background:#1b2635;color:#edf4fb;border:1px solid #2b394c;border-radius:11px;padding:12px 8px;font-weight:750;font-size:14px}.choice.active{border-color:var(--mint);color:var(--mint);background:#153426}
+.primary{background:var(--mint);color:#06140c;border-color:var(--mint);width:100%;margin-top:12px;font-size:16px;padding:14px}.secondary{width:100%}.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:#0b111a;border:1px solid #263244;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;color:var(--mint);font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}.item{background:#0b111a;border:1px solid #263244;border-radius:12px;padding:10px 7px;text-align:center}.uname{font:750 17px ui-monospace,monospace;direction:ltr}.status{font-size:10px;color:var(--muted);margin-top:5px}.item button{width:100%;margin-top:7px;padding:7px 4px;font-size:11px}
+input{width:100%;background:#0b111a;color:white;border:1px solid #344257;border-radius:10px;padding:12px;font-size:15px}
+.note{font-size:12px;line-height:1.8;color:#d7bd82}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{font-size:12px}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:25px;border:1px dashed #354357;border-radius:12px}
+@media(max-width:390px){.list{gap:6px}.item{padding:8px 4px}.uname{font-size:15px}}
+</style></head>
+<body><main>
+<div class="head"><div class="brand">TH / USERNAME LAB</div><div class="tag">PRO EDITION</div></div>
+<h1>TRI-HUNTER</h1><p class="sub">مولّد ومتابع حالة اليوزرات الثلاثية</p>
+
+<section class="panel">
+<label>عدد اليوزرات</label><div class="choices" id="choices">
+<button class="choice active" data-n="30">30</button><button class="choice" data-n="100">100</button><button class="choice" data-n="300">300</button><button class="choice" data-n="500">500</button></div>
+<button class="primary" id="generate">⚡ توليد يوزرات</button>
+<div class="row"><button id="copyAll">نسخ الكل</button><button id="export">تصدير CSV</button></div>
+<div class="stats"><div class="stat"><b id="allN">0</b><span>الإجمالي</span></div><div class="stat"><b id="availN">0</b><span>أكدت توفره</span></div><div class="stat"><b id="takenN">0</b><span>أكدت أنه محجوز</span></div></div>
+</section>
+
+<section class="panel">
+<strong>إضافة يوزر للفحص اليدوي</strong><p class="muted">اكتب ثلاث خانات من الحروف الإنجليزية والأرقام.</p>
+<div class="row"><input id="manual" maxlength="3" placeholder="مثال: a7k" dir="ltr" autocapitalize="none"><button id="add">إضافة</button></div>
+</section>
+
+<section class="panel">
+<div class="head"><strong>قائمة اليوزرات</strong><span class="muted" id="shown">0 نتيجة</span></div>
+<div class="row"><input id="filter" placeholder="ابحث في القائمة..." dir="auto"></div>
+<div class="tabs" style="margin-top:10px"><button data-filter="all">الكل</button><button data-filter="unknown">غير متحقق</button><button data-filter="available">أكدت توفره</button><button data-filter="taken">محجوز</button></div>
+<div class="list" id="results"><div class="empty">ولّد قائمة للبدء</div></div>
+<div class="row"><button id="openTikTok">فتح TikTok</button><button id="clear">مسح القائمة</button></div>
+</section>
+
+<section class="panel">
+<strong>كيف يتم التحقق؟</strong>
+<p class="muted">لا توفر TikTok واجهة عامة رسمية تسمح بفحص توفر أسماء عشوائية. لذلك لا يمكن للتطبيق الجزم بالتوفر تلقائياً. استخدم الخطوات التالية لكل اسم:</p>
+<ol class="muted" style="padding-right:20px;line-height:1.9">
+<li>اضغط «فتح TikTok» ثم افتح إعدادات الملف الشخصي.</li>
+<li>اذهب إلى تعديل الملف الشخصي ثم اسم المستخدم.</li>
+<li>أدخل الاسم. اعتمد فقط الرسالة التي يعرضها TikTok داخل التطبيق.</li>
+<li>ارجع هنا وسجّل النتيجة بنفسك.</li>
+</ol>
+<p class="note">علامة «أكدت توفره» تعني أنك سجلت النتيجة بعد ظهور تأكيد TikTok داخل إعدادات اسم المستخدم. الأداة لا تتجاوز قيود المنصة ولا ترسل طلبات آلية.</p>
+</section>
+<p class="muted" style="text-align:center">البيانات محفوظة محلياً على هذا الجهاز باستخدام تخزين المتصفح.</p>
+</main>
+<script>
+const KEY="tri-hunter-pro-v1";let amount=30,entries=[],filterMode="all",selected=null;
+try{entries=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){entries=[]}
+const $=id=>document.getElementById(id);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}}
+function updateStats(){ $("allN").textContent=entries.length;$("availN").textContent=entries.filter(x=>x.status==="available").length;$("takenN").textContent=entries.filter(x=>x.status==="taken").length}
+function render(){let q=$("filter").value.toLowerCase();let arr=entries.filter(x=>(filterMode==="all"||x.status===filterMode)&&x.name.includes(q));$("shown").textContent=arr.length+" نتيجة";let box=$("results");box.innerHTML="";
+if(!arr.length){box.innerHTML='<div class="empty">لا توجد أسماء مطابقة</div>';updateStats();return}
+arr.forEach(x=>{let d=document.createElement("div");d.className="item";let n=document.createElement("div");n.className="uname";n.textContent=x.name;let s=document.createElement("div");s.className="status";s.textContent=x.status==="available"?"✓ أكدت توفره":x.status==="taken"?"محجوز":"غير متحقق";let c=document.createElement("button");c.textContent="نسخ";c.onclick=()=>copy(x.name);let a=document.createElement("button");a.textContent="سجّل النتيجة";a.onclick=()=>record(x.name);d.append(n,s,c,a);box.append(d)});updateStats()}
+function generate(){let set=new Set(entries.map(x=>x.name)),chars="abcdefghijklmnopqrstuvwxyz0123456789";while(set.size<entries.length+amount){let n=Array.from({length:3},()=>chars[Math.floor(Math.random()*chars.length)]).join("");set.add(n)}let old=new Set(entries.map(x=>x.name));[...set].filter(n=>!old.has(n)).forEach(name=>entries.push({name,status:"unknown"}));persist();render()}
+function copy(t){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).catch(()=>fallback(t));else fallback(t)}
+function fallback(t){let x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();document.execCommand("copy");x.remove()}
+function record(name){let x=entries.find(e=>e.name===name);if(!x)return;let choice=prompt("اكتب 1 إذا أكد TikTok أن الاسم متاح، أو 2 إذا قال إنه مستخدم، أو 0 لإلغاء.");if(choice==="1")x.status="available";else if(choice==="2")x.status="taken";else return;persist();render()}
+$("generate").onclick=generate;$("copyAll").onclick=()=>copy(entries.map(x=>x.name).join("\n"));
+$("export").onclick=()=>{let csv="username,status\n"+entries.map(x=>x.name+","+x.status).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="tri_hunter_results.csv";a.click();URL.revokeObjectURL(a.href)};
+$("add").onclick=()=>{let n=$("manual").value.trim().toLowerCase();if(!/^[a-z0-9]{3}$/.test(n)){alert("أدخل 3 أحرف أو أرقام إنجليزية.");return}if(!entries.some(x=>x.name===n))entries.unshift({name:n,status:"unknown"});$("manual").value="";persist();render()};
+$("filter").oninput=render;document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{amount=+b.dataset.n;document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("active",x===b))});
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filterMode=b.dataset.filter;render()});
+$("openTikTok").onclick=()=>window.open("https://www.tiktok.com/","_blank","noopener");
+$("clear").onclick=()=>{if(confirm("مسح كل الأسماء والحالات المحفوظة؟")){entries=[];persist();render()}};
+render();
+</script></body></html>
